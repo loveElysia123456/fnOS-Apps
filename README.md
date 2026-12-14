@@ -6,7 +6,9 @@
 
 ### 下载安装包
 
-[x86_64 v1.0.1](https://github.com/loveElysia123456/fnOS-Apps/releases/download/gyroview-v1.0.1/gyroview-fnos-v1.0.1.fpk) · [ARM v0.1.0 测试版](https://github.com/loveElysia123456/fnOS-Apps/releases/download/gyroview-v1.0.1/gyroview-fnos-v0.1.0-arm-test.fpk)
+[x86_64 V2.0.0 正式版](https://github.com/loveElysia123456/fnOS-Apps/releases/download/gyroview-v2.0.0/gyroview-fnos-v2.0.0.fpk) · [ARM v0.1.0 测试版](https://github.com/loveElysia123456/fnOS-Apps/releases/download/gyroview-v1.0.1/gyroview-fnos-v0.1.0-arm-test.fpk)
+
+已安装 x86_64 正式版 V1.0.0 或 V1.0.1 的用户，可在飞牛应用中心选择「手动安装」，上传新版 FPK 直接更新，无需卸载。更新后请重新打开播放器页面。覆盖升级已在本地模拟，尚未在飞牛真机上验证。
 
 ARM 测试版基于 v1.0.1，安装包内的版本号为 0.1.0。
 
@@ -18,7 +20,8 @@ ARM 测试版基于 v1.0.1，安装包内的版本号为 0.1.0。
 
 ### 版本与源码
 
-- [v1.0.1 · 双架构安装包、源码与更新说明](https://github.com/loveElysia123456/fnOS-Apps/releases/tag/gyroview-v1.0.1)
+- [V2.0.0 · 原片与预览切换、快速预览和完整防抖](https://github.com/loveElysia123456/fnOS-Apps/releases/tag/gyroview-v2.0.0)
+- [v1.0.1 · 双架构安装包、源码与更新说明](https://github.com/loveElysia123456/fnOS-Apps/releases/tag/gyroview-v1.0.1) · [x86_64 v1.0.1](https://github.com/loveElysia123456/fnOS-Apps/releases/download/gyroview-v1.0.1/gyroview-fnos-v1.0.1.fpk)
 - [v1.0.0 · 首个公开版本及源码](https://github.com/loveElysia123456/fnOS-Apps/releases/tag/gyroview-v1.0.0)
 
 下载源码时请选择附件中以 `-github.zip` 结尾的文件。
