@@ -1,0 +1,20 @@
+{
+  ".url": {
+    "gyroview-arm.Application": {
+      "title": "全景素材查看器 2.0",
+      "icon": "images/icon_{0}.png",
+      "type": "url",
+      "gatewayPrefix": "/app/gyroview-arm",
+      "gatewaySocket": "app.sock",
+      "url": "/app/gyroview-arm/",
+      "allUsers": false,
+      "fileTypes": [
+        "insv",
+        "lrv"
+      ],
+      "control": {
+        "accessPerm": "readonly"
+      }
+    }
+  }
+}

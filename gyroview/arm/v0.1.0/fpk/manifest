@@ -1,0 +1,14 @@
+appname               = gyroview-fnos
+version               = 0.1.0
+display_name          = 全景素材查看器 (ARM 测试版)
+desc                  = 面向飞牛 fnOS 的第三方全景素材查看器。在电脑浏览器播放兼容的 INSV 和部分 LRV，支持拖动视角、小星球、地平线校正及分辨率显示。主要面向 Insta360 X3、X5；播放器也适配 X4、X4 Air、X6、ONE R 和 ONE RS（360° 镜头）及 Antigravity A1，兼容性随录制模式和浏览器解码能力而异。
+source                = thirdparty
+maintainer            = community
+distributor           = community
+desktop_uidir         = ui
+desktop_applaunchname = gyroview-fnos.Application
+ctl_stop              = true
+micro_app             = true
+os_min_version        = 1.2.0401
+platform              = arm
+checksum              = 3cc43a70a491879d58d0f7b1c4119037

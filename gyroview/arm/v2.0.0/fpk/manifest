@@ -1,0 +1,14 @@
+appname               = gyroview-arm
+version               = 2.0.0
+display_name          = 全景素材查看器 2.0
+desc                  = 面向飞牛 fnOS 的第三方全景素材查看器 2.0。在电脑浏览器打开兼容的 INSV 原片和 LRV 预览，切换时保留进度与视角。支持快速预览、完整防抖、地平线校正、小星球和渲染分辨率调整。主要面向 Insta360 X3、X5。播放器也适配 X4、X4 Air、X6、ONE R 和 ONE RS（360° 镜头）及 Antigravity A1。兼容性取决于拍摄模式和浏览器解码能力。
+source                = thirdparty
+maintainer            = community
+distributor           = community
+desktop_uidir         = ui
+desktop_applaunchname = gyroview-arm.Application
+ctl_stop              = true
+micro_app             = true
+os_min_version        = 1.2.0401
+platform              = arm
+checksum              = 5c76c5364ecaa4d9b12edecf16f4000a

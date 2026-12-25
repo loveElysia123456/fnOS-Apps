@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>全景素材查看器 2.0</title>
+<link rel="icon" href="data:,">
+<script>
+if (!window.isSecureContext && location.protocol === 'http:' && location.port === '5666') {
+  const secureUrl = new URL(location.href);
+  secureUrl.protocol = 'https:';
+  secureUrl.port = '5667';
+  location.replace(secureUrl.href);
+}
+</script>
+<style>
+body{margin:0;background:#111111;color:#f5f5f2;font-family:system-ui,sans-serif}
+main{max-width:1100px;margin:auto;padding:20px}h1{font-size:24px}p{line-height:1.6;color:#c5c4bd}
+.panel{background:#20201e;border-radius:12px;padding:18px;margin:16px 0}
+label{display:block;margin:12px 0 6px}input{box-sizing:border-box;width:100%;color:#f5f5f2}
+input[type=url]{padding:9px;background:#111111;border:1px solid #67665b;border-radius:5px}
+button{background:#30302c;color:#f5f5f2;border:0;border-radius:6px;padding:10px 18px;font-weight:bold;margin-top:14px}
+button[aria-pressed="true"]{background:#ffdf00;color:#171600;box-shadow:none}button:hover:not(:disabled){filter:brightness(1.08)}button:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid #ffdf00;outline-offset:3px}input[type=range]{accent-color:#ffdf00}
+.view-controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 14px}
+.transport-bar{display:flex;align-items:center;gap:8px;width:100%;box-sizing:border-box;padding:10px 0;flex-wrap:wrap}.transport-bar button{margin:0}.transport-bar .audio-controls{display:flex;align-items:center;gap:8px;margin-left:auto;min-width:0}.transport-bar .audio-controls label{margin:0}.transport-bar input[type=range]{width:clamp(90px,18vw,180px)}@media(max-width:440px){.transport-bar .audio-controls{margin-left:0}}
+.view-controls details,.diagnostic-panel{background:#242421;border-radius:8px;padding:10px;max-width:100%}.view-controls summary,.diagnostic-panel summary{cursor:pointer;font-weight:600}.diagnostic-panel{box-sizing:border-box;margin:12px 0;width:100%}.diagnostic-panel .control-group{align-items:flex-start}.diagnostic-panel button{margin-top:0}.control-group{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-top:10px}.control-group input[type=range]{width:160px}.control-group input[type=number]{width:75px;padding:8px;background:#111111;border:1px solid #67665b;border-radius:5px;color:white}.control-group small{width:100%;color:#c5c4bd}.view-controls button{margin-top:0}.view-controls select{padding:10px;border-radius:6px;background:#20201e;color:#fff;border:1px solid #67665b}button:disabled{opacity:.45}@media(max-width:600px){main{padding:10px}h1{font-size:20px}gyro-view{height:50vh;min-height:220px}.view-controls{gap:6px}.view-controls button{padding:10px;font-size:14px}}
+gyro-view{--gyro-view-accent:#ffdf00;display:block;width:100%;height:min(60vh,620px);min-height:260px;background:#000}
+body.single .panel,body.single main>p:not(#message):not(#securityNotice):not(#diagnostic){display:none}
+body.browsing .panel:not(#nasPanel){display:none}
+[hidden]{display:none!important}.page-header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 14px}.page-header h1{margin:0;font-size:21px}.page-header #browseMaterials{margin:0;background:#ffdf00;color:#171600}.lrv-notice{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#302a10;color:#ffeb83;border-left:3px solid #ffdf00;border-radius:6px;padding:12px 15px;margin:0 0 12px}.lrv-notice strong,.lrv-notice span{display:block}.lrv-notice span{color:#dfd5a9;font-size:14px;margin-top:4px}.lrv-notice button{margin:0;background:#ffdf00;color:#171600}.control-group label{margin:0}.advanced-controls{width:100%;margin-top:6px;border-top:1px solid #45443c;padding:10px 0 0!important;border-radius:0!important}.advanced-controls summary{color:#ccc9bd}.diagnostic-panel{background:transparent;border:1px solid #41413a;color:#c5c4bd}.diagnostic-panel button,#diagnose{background:#30302c;color:#e6e5dd}.view-controls details{box-sizing:border-box;width:100%}.view-controls small{line-height:1.5}#directory{overflow-wrap:anywhere}#entries{display:grid;grid-template-columns:1fr;gap:8px}#entries button{display:block;width:100%;margin:0!important;text-align:left;white-space:normal;overflow-wrap:anywhere;min-height:44px}#browseMaterials{margin:0 0 12px}
+.motion-bar{container-type:inline-size;padding:12px 0;font-size:14px;line-height:1.5}
+.summary-bar,.status-line,.summary-actions,.motion-row,.audio-notice{display:flex;align-items:center;gap:10px}
+.summary-bar,.status-line{flex-wrap:wrap;row-gap:6px}
+.status-line{min-width:0;flex:1 1 305px}
+#message{margin:0;color:#eeeee9;overflow-wrap:anywhere}
+#message:empty,#resolution:empty,.status-line:has(#message:empty):has(#resolution:empty){display:none}
+.ready-note,.motion-bar button,#resolution{display:inline-flex;align-items:center;gap:7px}
+.ready-note{font-weight:550;vertical-align:middle;white-space:nowrap}
+.motion-bar svg{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.ready-note svg,#motionDisclosure .mode-icon{color:#ffdf00}
+#resolution{font-size:13px;color:#adada5;flex-wrap:wrap;row-gap:0}
+#resolution b{color:#ecece7;font-size:14px;font-weight:550;white-space:nowrap;font-variant-numeric:tabular-nums}
+.summary-actions{margin-left:auto;gap:8px}
+.motion-bar button{box-sizing:border-box;min-height:38px;justify-content:center;cursor:pointer;padding:7px 12px;margin:0;border-radius:8px;border:1px solid #3a3a35;background:#262624;font:550 14px/1.4 system-ui,sans-serif;white-space:nowrap}
+.motion-bar button:hover:not(:disabled){background:#32322f}
+.motion-bar button:disabled{cursor:default}
+#motionDisclosure .chevron{width:14px;height:14px;color:#bdbdb5;transition:transform .15s}
+#motionDisclosure[aria-expanded="true"]{border-color:#7f7121;background:#2d2a1c}
+#motionDisclosure[aria-expanded="true"] .chevron{transform:rotate(180deg);color:#ffdf00}
+#motionPanel{margin-top:10px;padding:0 16px;border:1px solid #363631;border-radius:10px;background:#1c1c1a}
+.motion-row{justify-content:space-between;padding:12px 0;min-height:42px;margin:0}
+.motion-row>span{min-width:0;overflow-wrap:anywhere}
+.motion-row strong,.motion-row small{display:block}
+.motion-row strong{font-size:14px;font-weight:600}
+.motion-row small{font-size:13px;line-height:1.5;color:#bcbcb4;margin-top:2px}
+#previewControls:not([hidden])+.motion-pref{border-top:1px solid #353530}
+.motion-pref{cursor:pointer}
+.audio-notice{margin-top:10px;justify-content:space-between;flex-wrap:wrap;background:#2b2718;border-radius:8px;padding:9px 12px;color:#ffe685}
+.audio-notice #silentPlayback{border-color:#685b24;background:transparent}
+.motion-pref input{appearance:none;flex:none;box-sizing:border-box;width:40px;height:23px;padding:3px;margin:0;background:#545450;border-radius:20px;cursor:pointer;transition:background .15s}
+.motion-pref input::before{content:'';display:block;width:17px;height:17px;border-radius:50%;background:white;transition:transform .15s}
+.motion-pref input:checked{background:#ffdf00}
+.motion-pref input:checked::before{transform:translateX(17px);background:#171600}
+@media(forced-colors:active){.motion-pref input{appearance:auto}.motion-pref input::before{display:none}}
+@container (max-width:600px){
+  .summary-bar{row-gap:10px}
+  .summary-actions{flex:1 0 100%;margin:0}
+  .summary-actions button{flex:1 1 0;min-height:42px;padding-inline:6px}
+  .status-line{flex-basis:100%;justify-content:space-between}
+  #motionPanel{padding:0 12px}
+  .motion-row{gap:8px}
+  .motion-row button{min-height:42px;padding-inline:10px}
+}
+@container (max-width:340px){
+  .status-line{gap:5px;font-size:13px}
+  .ready-note,#resolution{gap:4px}
+  #resolution{font-size:12px}
+  #resolution b{font-size:13px}
+  .summary-actions button{gap:5px;font-size:13px}
+  .motion-row small{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){.motion-pref input,.motion-pref input::before,#motionDisclosure .chevron{transition:none}}
+@media(max-width:380px){
+  .page-header{gap:6px}
+  .page-header h1{font-size:clamp(14px,5vw,18px)}
+  .page-header #browseMaterials{white-space:nowrap;padding:10px}
+}
+</style>
+<script type="module" src="player.js?v=2.0.0"></script>
+<script type="module" src="app.js?v=2.0.0"></script>
+</head><body><main>
+<header class="page-header"><h1>全景素材查看器 2.0</h1><button id="browseMaterials" type="button">浏览素材</button></header>
+<p id="securityNotice" hidden></p>
+<p>使用当前设备的浏览器播放 X3、X5 全景视频。</p>
+<div class="panel" id="nasPanel">
+<h2>飞牛素材</h2>
+<p>请在飞牛应用设置中为本应用授权素材目录。打开文件夹后，点一下视频即可播放；X3 双镜头将按文件名自动配对。</p>
+<button id="roots" type="button">查看授权目录</button>
+<p id="directory"></p><div id="entries"></div>
+
+</div>
+<div class="panel">
+<label for="mainFile">全景视频原片或预览（.insv / .lrv）</label><input id="mainFile" type="file" accept=".insv,.lrv">
+<label for="secondFile">X3 另一镜头原片（双文件片段需要）</label><input id="secondFile" type="file" accept=".insv">
+<button id="playFile" type="button">打开原片</button></div>
+<div class="panel">
+<label for="mainUrl">或输入支持分段读取的原片直链</label><input id="mainUrl" type="url" placeholder="https://.../VID_...insv">
+<label for="secondUrl">X3 另一镜头直链（可选）</label><input id="secondUrl" type="url" placeholder="https://.../VID_...insv">
+<button id="playUrl" type="button">打开直链</button>
+<p>直链服务需要允许浏览器跨域访问和 HTTP Range 请求。页面分享链接一般不能直接播放。</p></div>
+<div id="viewer">
+<div id="lrvNotice" class="lrv-notice" hidden><div><strong>当前打开的是 LRV 低清预览文件</strong><span id="lrvHint" role="status"></span><button id="openOriginal" type="button" hidden>点击打开 INSV 原片</button></div></div>
+<gyro-view id="player" controls view-mode="normal" quality="fast" stabilization="horizon"></gyro-view>
+<template id="renderControls">
+<style>
+.render-control{position:static;flex:none}
+.switch-preview{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1;background:#111}
+.switch-preview canvas{opacity:1!important;position:absolute;inset:0}
+.switch-preview span{position:absolute;top:.8rem;left:50%;transform:translateX(-50%);box-sizing:border-box;max-width:95%;width:max-content;border:1px solid #ffffff35;padding:.46rem .8rem;background:#10100ee6;color:#fff;font-size:.82rem;line-height:1.45;text-align:center;border-radius:1.5rem}
+.switch-preview span::before{content:"";display:inline-block;margin-right:.45rem;width:.55rem;height:.55rem;border:2px solid #ffdf2740;border-top-color:#ffdf27;vertical-align:-.08em;border-radius:50%;animation:changing-source .85s linear infinite}
+@keyframes changing-source{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.switch-preview span::before{animation:none}}
+.render-trigger{min-height:var(--target);padding:0 .55rem;gap:.5rem;white-space:nowrap}
+.render-trigger:hover,.render-trigger[aria-expanded="true"]{background:rgb(255 255 255 / 12%)}
+.render-badge{border:1px solid currentColor;border-radius:.25rem;padding:.12rem .25rem;color:var(--gyro-view-accent);font:800 .72rem/1.15 system-ui,sans-serif;letter-spacing:.045em;font-variant-numeric:tabular-nums}
+.render-current,.render-option{font-size:.8rem;font-variant-numeric:tabular-nums}
+.render-control .render-badge{font-size:.79rem;letter-spacing:.01em;padding:.16rem .34rem}
+.row .fullscreen{order:10;flex-shrink:0}
+.render-popup.popup{inset:auto .85rem calc(100% + .25rem) auto;box-sizing:border-box;width:min(19rem,100cqw - 1.5rem);min-width:0;height:auto;max-height:calc(100cqh - 6.5rem);padding:.8rem .9rem .9rem;overflow:auto;background:rgb(21 21 19 / 96%);border:1px solid #474740;border-radius:.8rem;gap:.45rem;z-index:5;box-shadow:0 8px 30px #0006;font-size:.88rem}
+.render-popup.popup[hidden]{display:none}
+.render-title,.render-split{display:flex;align-items:center;justify-content:space-between;gap:.3rem}
+.render-title{font-size:.98rem}
+.render-current{color:#dddcd6;margin:0}
+.render-label{font-size:.8rem;color:#deded8}
+.render-grid{display:grid;gap:.38rem;grid-template-columns:repeat(2,minmax(0,1fr))}
+.source-grid{grid-template-columns:1fr 1fr;padding-bottom:.55rem;border-bottom:1px solid #41413b;margin-bottom:.1rem}
+.render-grid button{background:#343432;font-weight:600;min-height:2.25rem;line-height:1.2;border-radius:.45rem;padding:.25rem;font-variant-numeric:tabular-nums}
+.render-grid button[aria-pressed=true]{background:#ffdf00;color:#141413}
+.render-grid button:disabled{opacity:.43;cursor:default}
+.render-grid button:enabled:hover{filter:brightness(1.18)}
+.render-grid button[hidden],.render-popup [hidden]{display:none!important}
+.render-popup .close-quality{font-size:1.2rem;width:2rem;height:2rem}
+.render-popup small{color:#bfbfb7;font-size:.75rem;line-height:1.4;white-space:normal}
+.render-source{font-size:.7rem;color:#eee;letter-spacing:.025em}
+@container (max-width: 870px){.render-source{display:none}.render-trigger{padding:0 .28rem}}
+@container (max-width: 760px){.row .volume{display:none}}
+@container (max-width: 670px){.row .time{display:none}.controls .row{gap:1px}:host .controls{padding-inline:.45rem}.render-grid button{min-height:2.6rem}}
+@container (max-width: 520px){
+  .controls .row{justify-content:space-between}
+  .row .spacer,.row .choice:has(>.setting[hidden]){display:none}
+  .controls .row>.icon-button,.controls .row>.choice{flex:0 1 var(--target);min-width:0}
+  .controls .row>.choice>.icon-button{width:100%}
+  .render-control .render-badge{font-size:.69rem;padding:.16rem .2rem}
+  .render-control .render-trigger{padding:0 .12rem}
+}
+@container (max-width: 365px){.row .reset-view{display:none}}
+@container (max-height: 440px){.view-mode-menu.popup{max-height:calc(100cqh - 6.5rem);overflow-y:auto}}
+@container (max-width: 600px){.view-mode-menu.popup{max-height:100cqh}}
+.render-popup .render-option{white-space:nowrap}
+
+@container (max-width: 600px) or (max-height: 420px){
+  .render-popup.popup{inset:auto .4rem .4rem auto;max-height:calc(100cqh - .8rem);width:min(20rem,100cqw - .8rem)}
+}
+</style>
+<div class="render-control" hidden>
+  <button type="button" class="render-trigger" aria-label="渲染分辨率" aria-expanded="false" aria-controls="renderScalePanel">
+    <span class="render-source" aria-hidden="true"></span><span class="render-badge" aria-hidden="true"></span>
+  </button>
+  <div class="popup render-popup" id="renderScalePanel" role="group" aria-label="预览清晰度" hidden>
+    <div class="render-title"><strong>预览清晰度</strong><button class="close-quality" type="button" aria-label="关闭清晰度菜单">×</button></div>
+    <div class="render-grid source-grid" role="group" aria-label="片源">
+      <button type="button" data-source="lrv">省流 · LRV</button>
+      <button type="button" data-source="insv">原片 · INSV</button>
+    </div>
+    <div class="render-split"><span class="render-label">渲染分辨率</span><p class="render-current"></p></div>
+    <div class="render-grid pixel-grid" role="group" aria-label="渲染分辨率"></div>
+    <small>尺寸随画面宽高比调整。节省流量请选择 LRV。</small>
+  </div>
+</div>
+</template>
+<template id="readyMessage"><span class="ready-note"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.6 2.6 5.5-5.5"/></svg>素材已打开</span></template>
+<div class="motion-bar">
+  <div class="summary-bar">
+    <div class="status-line"><p id="message" role="status"></p><span id="resolution" aria-live="polite"></span></div>
+    <div class="summary-actions">
+      <button id="openPreview" type="button" title="切换到同段低清预览，保留进度和视角" hidden>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h17l-4-4M21 17H4l4 4"/></svg>切换到 LRV
+      </button>
+      <button id="motionDisclosure" type="button" aria-expanded="false" aria-controls="motionPanel" title="防抖设置">
+        <svg class="mode-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9V5h4m8 0h4v4M4 15v4h4m8 0h4v-4M2 12h7m6 0h7"/><circle cx="12" cy="12" r="2.5"/></svg>
+        <span id="modeLabel">防抖设置</span>
+        <svg class="chevron" aria-hidden="true" viewBox="0 0 16 16"><path d="m3.5 6 4.5 4.5L12.5 6"/></svg>
+      </button>
+    </div>
+  </div>
+  <div id="motionPanel" role="group" aria-label="防抖设置" hidden>
+    <div id="previewControls" class="motion-row" hidden>
+      <span><strong>当前素材</strong><small id="previewMode" role="status"></small></span>
+      <button id="togglePreviewMotion" type="button">加载完整防抖</button>
+    </div>
+    <label class="motion-row motion-pref">
+      <span><strong id="motionLabel">默认加载完整防抖</strong>
+        <small id="motionHint" role="status">下次打开素材时生效</small>
+      </span>
+      <input id="defaultFullMotion" type="checkbox" role="switch" autocomplete="off" aria-labelledby="motionLabel" aria-describedby="motionHint">
+    </label>
+  </div>
+  <div id="audioNotice" class="audio-notice" hidden><span id="playbackNotice" role="status"></span></div>
+</div>
+<div class="view-controls">
+<details><summary>地平线与角度</summary><div class="control-group">
+<button id="autoCalibration" type="button" aria-pressed="true">自动水平：开启</button><output id="autoCalibrationStatus" style="display:block;overflow-wrap:anywhere;flex:1 1 240px"></output>
+<div class="control-group" style="width:100%;padding-top:4px"><label for="horizonRoll">水平角度</label><input id="horizonRoll" type="range" min="-180" max="180" step="0.1" value="0"><input id="horizonNumber" aria-label="水平角度数值" type="number" min="-180" max="180" step="0.1" value="0">°<button id="horizonReset" type="button">重置角度</button></div>
+<details class="advanced-controls"><summary>高级校正</summary><div class="control-group"><button id="horizon" type="button" aria-pressed="false">地平线校正：关闭</button><button id="horizonDetect" type="button">识别画面地平线</button><button id="horizonApply" type="button" hidden>应用识别结果</button><button id="horizonPick" type="button">在画面标记两点</button><button id="vibrationFilter" type="button" aria-pressed="false">抗振滤波：关闭</button><small>画面识别可能误判，结果可手动调整。</small></div></details>
+</div></details>
+
+</div></div>
+<button id="diagnose" type="button" hidden>检查素材连接</button><p id="diagnostic" role="status" hidden></p>
+<details class="diagnostic-panel"><summary>诊断</summary><div class="control-group"><label><input type="checkbox" id="mergeIndex" checked> 合并读取索引</label>
+<button type="button" id="compareIndex" disabled>按当前设置重新打开</button>
+<output id="indexLog" style="width:100%;white-space:pre-wrap;overflow-wrap:anywhere"></output>
+<output id="openTiming" style="width:100%" hidden></output><output id="firstPaint" style="width:100%" hidden></output><output id="playbackDiagnostic" style="width:100%" hidden></output>
+<span id="audioTools" hidden><button id="silentPlayback" type="button" title="音频启动异常时，改用无声播放">无声继续播放</button></span>
+<output id="cadence" aria-live="off" style="width:100%" hidden></output><button id="imuDiagnostic" type="button">查看校正诊断</button><output id="imuDiagnosticResult" style="display:block;width:100%;overflow-wrap:anywhere"></output></div></details>
+<p>X3 双文件请保留原始文件名并选择同一片段的两份文件。8K 片段对当前设备的解码能力和网络有较高要求。</p>
+</main></body></html>

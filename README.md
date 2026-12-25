@@ -24,4 +24,9 @@ ARM 测试版基于 v1.0.1，安装包内的版本号为 0.1.0。
 - [v1.0.1 · 双架构安装包、源码与更新说明](https://github.com/loveElysia123456/fnOS-Apps/releases/tag/gyroview-v1.0.1) · [x86_64 v1.0.1](https://github.com/loveElysia123456/fnOS-Apps/releases/download/gyroview-v1.0.1/gyroview-fnos-v1.0.1.fpk)
 - [v1.0.0 · 首个公开版本及源码](https://github.com/loveElysia123456/fnOS-Apps/releases/tag/gyroview-v1.0.0)
 
-下载源码时请选择附件中以 `-github.zip` 结尾的文件。
+### ARM 源码
+
+- ARM v2.0.0 · [浏览源码与打包说明](./gyroview/arm/v2.0.0/) · [下载源码 ZIP](https://github.com/loveElysia123456/fnOS-Apps/releases/download/gyroview-v2.0.0/gyroview-fnos-v2.0.0-arm-github.zip)
+- ARM v0.1.0 · [浏览源码与打包说明](./gyroview/arm/v0.1.0/) · [下载源码 ZIP](https://github.com/loveElysia123456/fnOS-Apps/releases/download/gyroview-v1.0.1/gyroview-fnos-v0.1.0-arm-test-github.zip)
+
+ARM v2.0.0 使用独立应用 ID `gyroview-arm`，与旧版 `gyroview-fnos` 不同。源码包内含应用文件、打包脚本和上游许可，播放器以打包后的浏览器代码提供。

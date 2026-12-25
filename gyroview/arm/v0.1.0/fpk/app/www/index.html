@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>全景素材查看器</title>
+<script>
+if (!window.isSecureContext && location.protocol === 'http:' && location.port === '5666') {
+  const secureUrl = new URL(location.href);
+  secureUrl.protocol = 'https:';
+  secureUrl.port = '5667';
+  location.replace(secureUrl.href);
+}
+</script>
+<style>
+body{margin:0;background:#111111;color:#f5f5f2;font-family:system-ui,sans-serif}
+main{max-width:1100px;margin:auto;padding:20px}h1{font-size:24px}p{line-height:1.6;color:#c5c4bd}
+.panel{background:#20201e;border-radius:12px;padding:18px;margin:16px 0}
+label{display:block;margin:12px 0 6px}input{box-sizing:border-box;width:100%;color:#f5f5f2}
+input[type=url]{padding:9px;background:#111111;border:1px solid #67665b;border-radius:5px}
+button{background:#30302c;color:#f5f5f2;border:0;border-radius:6px;padding:10px 18px;font-weight:bold;margin-top:14px}
+button[aria-pressed="true"]{background:#ffdf00;color:#171600;box-shadow:none}button:hover:not(:disabled){filter:brightness(1.08)}button:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid #ffdf00;outline-offset:3px}input[type=range]{accent-color:#ffdf00}
+.view-controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 14px}
+.transport-bar{display:flex;align-items:center;gap:8px;width:100%;box-sizing:border-box;padding:10px 0;flex-wrap:wrap}.transport-bar button{margin:0}.transport-bar .audio-controls{display:flex;align-items:center;gap:8px;margin-left:auto;min-width:0}.transport-bar .audio-controls label{margin:0}.transport-bar input[type=range]{width:clamp(90px,18vw,180px)}@media(max-width:440px){.transport-bar .audio-controls{margin-left:0}}
+.view-controls details,.diagnostic-panel{background:#242421;border-radius:8px;padding:10px;max-width:100%}.view-controls summary,.diagnostic-panel summary{cursor:pointer;font-weight:600}.diagnostic-panel{box-sizing:border-box;margin:12px 0;width:100%}.diagnostic-panel .control-group{align-items:flex-start}.diagnostic-panel button{margin-top:0}.control-group{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-top:10px}.control-group input[type=range]{width:160px}.control-group input[type=number]{width:75px;padding:8px;background:#111111;border:1px solid #67665b;border-radius:5px;color:white}.control-group small{width:100%;color:#c5c4bd}.view-controls button{margin-top:0}.view-controls select{padding:10px;border-radius:6px;background:#20201e;color:#fff;border:1px solid #67665b}button:disabled{opacity:.45}#viewer:fullscreen,#viewer.page-fullscreen{background:#111111;display:flex;flex-direction:column;justify-content:center;padding:8px;box-sizing:border-box}#viewer:fullscreen gyro-view,#viewer.page-fullscreen gyro-view{height:calc(100vh - 85px);max-height:none}#viewer.page-fullscreen{position:fixed;inset:0;z-index:2147483647;height:100dvh;overflow:auto;padding:max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}body.page-fullscreen-active{overflow:hidden}@media(max-width:600px){main{padding:10px}h1{font-size:20px}gyro-view{height:50vh;min-height:220px}.view-controls{gap:6px}.view-controls button{padding:10px;font-size:14px}#viewer:fullscreen .view-controls{margin:4px 0}}
+gyro-view{--gyro-view-accent:#ffdf00;display:block;width:100%;height:min(60vh,620px);min-height:260px;background:#000}
+.status-line{display:flex;align-items:baseline;flex-wrap:wrap;column-gap:10px}.status-line #message{min-height:1.5em;overflow-wrap:anywhere}.status-line #resolution{color:#c5c4bd;overflow-wrap:anywhere}
+body.single .panel,body.single main>p:not(#message):not(#securityNotice):not(#diagnostic){display:none}
+body.browsing .panel:not(#nasPanel){display:none}
+[hidden]{display:none!important}.page-header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 14px}.page-header h1{margin:0;font-size:21px}.page-header #browseMaterials{margin:0;background:#ffdf00;color:#171600}.lrv-notice{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#302a10;color:#ffeb83;border-left:3px solid #ffdf00;border-radius:6px;padding:12px 15px;margin:0 0 12px}.lrv-notice strong,.lrv-notice span{display:block}.lrv-notice span{color:#dfd5a9;font-size:14px;margin-top:4px}.lrv-notice button{margin:0;background:#ffdf00;color:#171600}.control-group label{margin:0}.advanced-controls{width:100%;margin-top:6px;border-top:1px solid #45443c;padding:10px 0 0!important;border-radius:0!important}.advanced-controls summary{color:#ccc9bd}.diagnostic-panel{background:transparent;border:1px solid #41413a;color:#c5c4bd}.diagnostic-panel button,#diagnose{background:#30302c;color:#e6e5dd}.view-controls details{box-sizing:border-box;width:100%}.view-controls small{line-height:1.5}#directory{overflow-wrap:anywhere}#entries{display:grid;grid-template-columns:1fr;gap:8px}#entries button{display:block;width:100%;margin:0!important;text-align:left;white-space:normal;overflow-wrap:anywhere;min-height:44px}#browseMaterials{margin:0 0 12px}
+</style>
+<script type="module" src="player.js"></script><script type="module" src="app.js?v=1.0.1"></script>
+</head><body><main>
+<header class="page-header"><h1>全景素材查看器</h1><button id="browseMaterials" type="button">浏览素材</button></header>
+<p id="securityNotice" hidden></p>
+<p>使用当前设备的浏览器播放 X3、X5 全景视频。</p>
+<div class="panel" id="nasPanel">
+<h2>飞牛素材</h2>
+<p>请在飞牛应用设置中为本应用授权素材目录。打开文件夹后，点一下视频即可播放；X3 双镜头将按文件名自动配对。</p>
+<button id="roots" type="button">查看授权目录</button>
+<p id="directory"></p><div id="entries"></div>
+
+</div>
+<div class="panel">
+<label for="mainFile">全景视频原片或预览（.insv / .lrv）</label><input id="mainFile" type="file" accept=".insv,.lrv">
+<label for="secondFile">X3 另一镜头原片（双文件片段需要）</label><input id="secondFile" type="file" accept=".insv">
+<button id="playFile" type="button">打开原片</button></div>
+<div class="panel">
+<label for="mainUrl">或输入支持分段读取的原片直链</label><input id="mainUrl" type="url" placeholder="https://.../VID_...insv">
+<label for="secondUrl">X3 另一镜头直链（可选）</label><input id="secondUrl" type="url" placeholder="https://.../VID_...insv">
+<button id="playUrl" type="button">打开直链</button>
+<p>直链服务需要允许浏览器跨域访问和 HTTP Range 请求。页面分享链接一般不能直接播放。</p></div>
+<div id="viewer">
+<div id="lrvNotice" class="lrv-notice" hidden><div><strong>当前打开的是 LRV 低清预览文件</strong><span id="lrvHint" role="status"></span><button id="openOriginal" type="button" hidden>点击打开 INSV 原片</button></div></div>
+<gyro-view id="player" controls view-mode="normal" quality="fast" stabilization="horizon"></gyro-view>
+<div class="view-controls">
+<details><summary>地平线与角度</summary><div class="control-group">
+<button id="autoCalibration" type="button" aria-pressed="true">自动水平实验：开启</button><output id="autoCalibrationStatus" style="display:block;overflow-wrap:anywhere;flex:1 1 240px"></output>
+<div class="control-group" style="width:100%;padding-top:4px"><label for="horizonRoll">水平角度</label><input id="horizonRoll" type="range" min="-180" max="180" step="0.1" value="0"><input id="horizonNumber" aria-label="水平角度数值" type="number" min="-180" max="180" step="0.1" value="0">°<button id="horizonReset" type="button">重置角度</button></div>
+<details class="advanced-controls"><summary>高级校正</summary><div class="control-group"><button id="horizon" type="button" aria-pressed="false">地平线校正：关闭</button><button id="horizonDetect" type="button">识别画面地平线</button><button id="horizonApply" type="button" hidden>应用识别结果</button><button id="horizonPick" type="button">在画面标记两点</button><button id="vibrationFilter" type="button" aria-pressed="false">抗振滤波实验：关闭</button><small>画面识别可能误判，结果可手动调整。</small></div></details>
+</div></details>
+
+<details><summary>视角与显示</summary><div class="control-group"><button id="planet" type="button" aria-pressed="false">小星球：关闭</button><button id="fullscreen" type="button">全屏</button></div></details>
+</div></div>
+<div class="status-line"><p id="message" role="status"></p><span id="resolution" aria-live="polite"></span></div>
+<button id="diagnose" type="button" hidden>检查素材连接</button><p id="diagnostic" role="status" hidden></p>
+<details class="diagnostic-panel"><summary>诊断</summary><div class="control-group"><button id="imuDiagnostic" type="button">查看校正诊断</button><output id="imuDiagnosticResult" style="display:block;width:100%;overflow-wrap:anywhere"></output></div></details>
+<p>X3 双文件请保留原始文件名并选择同一片段的两份文件。8K 片段对当前设备的解码能力和网络有较高要求。</p>
+</main></body></html>
