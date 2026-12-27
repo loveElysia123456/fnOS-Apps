@@ -30,3 +30,7 @@ ARM V2.0.0 使用独立应用 ID `gyroview-arm`，不会覆盖旧版 ARM 测试�
 - [ARM v0.1.0 测试版](https://github.com/loveElysia123456/fnOS-Apps/releases/download/gyroview-v1.0.1/gyroview-fnos-v0.1.0-arm-test.fpk) · [浏览源码与打包说明](./gyroview/arm/v0.1.0/) · [下载源码 ZIP](https://github.com/loveElysia123456/fnOS-Apps/releases/download/gyroview-v1.0.1/gyroview-fnos-v0.1.0-arm-test-github.zip)
 
 源码包内含应用文件、打包脚本和上游许可，播放器以打包后的浏览器代码提供。
+
+## 许可证
+
+本项目自有代码和打包脚本采用 [GNU GPL v3.0](LICENSE)。GyroView 上游代码保留 MIT 许可及版权声明，其他第三方组件沿用各自许可。
